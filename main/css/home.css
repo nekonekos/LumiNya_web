@@ -513,72 +513,33 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 28px;
 }
 
-/* 猫耳头像框 */
-.cat-frame {
+/* 简洁头像框：只保留细边框、圆角与轻阴影 */
+.avatar-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 4.6;
-}
-
-.cat-ear {
-    position: absolute;
-    top: -26px;
-    width: 86px;
-    height: 98px;
+    padding: 9px;
+    border-radius: 32px;
     background: var(--surface);
     border: 1px solid var(--border);
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    z-index: 0;
-    filter: drop-shadow(0 -5px 8px rgba(22, 90, 74, 0.10));
+    box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
-.cat-ear::after {
-    content: '';
-    position: absolute;
-    inset: 28% 24% 0;
-    background: var(--paw-soft);
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-}
-
-.cat-ear--left {
-    left: 5%;
-    transform: rotate(-13deg);
-}
-
-.cat-ear--right {
-    right: 5%;
-    transform: rotate(13deg);
-}
-
-.cat-frame__inner {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
+.avatar-frame__inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     display: grid;
     place-items: center;
     overflow: hidden;
-    border-radius: 46% 46% 32% 32% / 37% 37% 26% 26%;
+    border-radius: 23px;
     background:
         radial-gradient(circle at 26% 24%, var(--cover-shine), transparent 42%),
         linear-gradient(155deg, var(--mint-soft) 0%, var(--surface) 54%, var(--sky-soft) 100%);
-    border: 6px solid var(--surface);
-    box-shadow: 0 0 0 1px var(--border), var(--shadow-md), var(--shadow-glow);
 }
 
-.cat-frame::after {
-    content: '';
-    position: absolute;
-    inset: 14px;
-    z-index: 2;
-    border-radius: 46% 46% 32% 32% / 37% 37% 26% 26%;
-    border: 1.5px dashed var(--border-strong);
-    pointer-events: none;
-}
-
-.cat-frame__fallback {
+.avatar-frame__fallback {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -588,16 +549,16 @@
     padding: 1rem;
 }
 
-.cat-frame__fallback .icon {
-    width: 44%;
+.avatar-frame__fallback .icon {
+    width: 42%;
     height: auto;
-    min-width: 104px;
-    max-width: 150px;
+    min-width: 96px;
+    max-width: 140px;
     stroke-width: 1.5;
     filter: drop-shadow(0 10px 16px rgba(22, 122, 96, 0.16));
 }
 
-.cat-frame__fallback-label {
+.avatar-frame__fallback-label {
     display: inline-flex;
     align-items: center;
     padding: 0.28rem 0.8rem;
@@ -611,63 +572,39 @@
     box-shadow: var(--shadow-sm);
 }
 
-.cat-frame__img {
+.avatar-frame__picture,
+.avatar-frame__img {
     position: absolute;
     inset: 0;
-    z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center top;
     display: block;
 }
 
-.cat-frame__spark {
-    position: absolute;
-    z-index: 4;
-    display: inline-flex;
-    color: var(--underline);
-    pointer-events: none;
-}
-
-.cat-frame__spark .icon {
-    width: 100%;
-    height: 100%;
-}
-
-.cat-frame__spark--a {
-    width: 30px;
-    height: 30px;
-    right: 3%;
-    bottom: 22%;
-    animation: decorTwinkle 4.5s ease-in-out infinite;
-}
-
-.cat-frame__spark--b {
-    width: 20px;
-    height: 20px;
-    left: 2%;
-    top: 34%;
-    color: var(--sky);
-    animation: decorTwinkle 5.5s ease-in-out 0.6s infinite;
+.avatar-frame__img {
+    z-index: 1;
+    object-fit: cover;
+    object-position: center;
 }
 
 .id-card__status {
     position: absolute;
     z-index: 6;
-    top: 25%;
-    right: -10px;
+    top: 1.4rem;
+    right: 1.4rem;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    max-width: 82%;
-    padding: 0.5rem 0.85rem;
+    max-width: calc(100% - 2.8rem);
+    padding: 0.45rem 0.8rem;
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
     color: var(--ink-soft);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 800;
     line-height: 1.3;
     white-space: nowrap;
@@ -743,15 +680,6 @@
     animation: decorFloat 7s ease-in-out infinite;
 }
 
-.hero__doodle--b {
-    width: 30px;
-    height: 30px;
-    right: -24px;
-    bottom: 22%;
-    color: var(--lemon);
-    animation: decorTwinkle 5s ease-in-out 0.4s infinite;
-}
-
 /* 迷你信息卡 */
 .hero__minis {
     position: absolute;
@@ -776,13 +704,13 @@
 
 .hero__mini--1 {
     left: -8px;
-    bottom: 54px;
+    bottom: 44px;
     animation: miniFloat 6s ease-in-out infinite;
 }
 
 .hero__mini--2 {
     right: -2px;
-    top: 20px;
+    top: 126px;
     animation: miniFloat 7.5s ease-in-out 0.8s infinite reverse;
 }
 
@@ -1926,10 +1854,9 @@ a.work-card:hover .work-card__arrow {
         display: none;
     }
 
-    .hero__mini--1 { left: 0; bottom: 58px; }
-    .hero__mini--2 { right: 0; top: 14px; }
+    .hero__mini--1 { left: 0; bottom: 44px; }
+    .hero__mini--2 { right: 0; top: 118px; }
     .hero__doodle--a { left: -8px; }
-    .hero__doodle--b { right: -8px; }
 }
 
 @media (max-width: 1040px) {
@@ -2073,14 +2000,6 @@ a.work-card:hover .work-card__arrow {
         top: -2px;
     }
 
-    .hero__doodle--b {
-        right: -4px;
-    }
-
-    .id-card__status {
-        right: -2px;
-    }
-
     .bento-card--about,
     .bento-card--metrics {
         grid-column: 1 / -1;
@@ -2175,24 +2094,25 @@ a.work-card:hover .work-card__arrow {
         width: min(100%, 292px);
     }
 
-    .cat-ear {
-        width: 70px;
-        height: 80px;
-        top: -22px;
+    .avatar-frame {
+        padding: 7px;
+        border-radius: 27px;
     }
 
-    .cat-frame__inner {
-        border-width: 5px;
+    .avatar-frame__inner {
+        border-radius: 21px;
     }
 
     .id-card__status {
-        top: 24%;
-        padding: 0.42rem 0.7rem;
-        font-size: 0.72rem;
+        top: 1rem;
+        right: 1rem;
+        max-width: calc(100% - 2rem);
+        padding: 0.4rem 0.68rem;
+        font-size: 0.7rem;
     }
 
     .id-card__plate {
-        margin-top: -28px;
+        margin-top: -26px;
         padding: 0.62rem 1.15rem 0.68rem;
     }
 
@@ -2300,8 +2220,7 @@ a.work-card:hover .work-card__arrow {
         width: min(100%, 292px);
     }
 
-    .hero__doodle--a,
-    .hero__doodle--b {
+    .hero__doodle--a {
         display: none;
     }
 
@@ -2371,7 +2290,6 @@ a.work-card:hover .work-card__arrow {
     .home-page .blob,
     .home-decor__item,
     .hero__visual,
-    .cat-frame__spark,
     .status-dot,
     .hero__doodle,
     .hero__mini,

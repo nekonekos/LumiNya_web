@@ -21,8 +21,9 @@
     "subhead": "一个喜欢编程的高中生 · 正在学习做网站",
     "bio": "课余时间写写代码，听听音乐，玩玩游戏。慢慢地，用自己的方式搭建起这个小网站。",
     "status": "在线 · 欢迎来玩",
-    "avatar": "",
-    "avatarAlt": "LumiNya 的头像",
+    "avatar": "./assets/home/avatar.webp",
+    "avatarFallback": "./assets/home/avatar.png",
+    "avatarAlt": "LumiNya 的头像：戴着圣诞帽、有白色翅膀的浅蓝发少女",
     "profile": {
       "name": "LumiNya",
       "role": "高中生 · 编程爱好者"

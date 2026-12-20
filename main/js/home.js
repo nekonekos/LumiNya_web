@@ -234,10 +234,14 @@
             return `<a href="${escapeHtml(href)}" class="btn ${cls}">${button.icon ? icon(button.icon) : ''}<span>${escapeHtml(button.label)}</span></a>`;
         }).join('');
 
+        // avatar 为优先加载的 WebP；avatarFallback 为不支持 WebP 或加载失败时的 PNG 回退
         const avatarSrc = typeof data.avatar === 'string' ? data.avatar.trim() : '';
+        const avatarFallback = typeof data.avatarFallback === 'string' ? data.avatarFallback.trim() : '';
         const avatarAlt = data.avatarAlt || `${profile.name || 'LumiNya'} 的头像`;
-        const avatarImg = avatarSrc
-            ? `<img class="cat-frame__img" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(avatarAlt)}" width="640" height="736" loading="eager" decoding="async" fetchpriority="high" data-fallback="avatar">`
+        const avatarImgSrc = avatarFallback || avatarSrc;
+        const hasAvatarSource = avatarSrc && avatarFallback && avatarSrc !== avatarFallback;
+        const avatarPicture = avatarImgSrc
+            ? `<picture class="avatar-frame__picture">${hasAvatarSource ? `<source srcset="${escapeHtml(avatarSrc)}" type="image/webp">` : ''}<img class="avatar-frame__img" src="${escapeHtml(avatarImgSrc)}"${hasAvatarSource ? ` data-fallback-src="${escapeHtml(avatarFallback)}"` : ''} alt="${escapeHtml(avatarAlt)}" width="1028" height="1027" loading="eager" decoding="async" fetchpriority="high" data-fallback="avatar"></picture>`
             : '';
 
         const minis = (data.miniCards || []).slice(0, 2).map(function (card, index) {
@@ -265,27 +269,22 @@
                 <div class="hero__visual">
                     <div class="hero__stage" data-hero-stage>
                         <div class="id-card">
-                            <div class="cat-frame">
-                                <span class="cat-ear cat-ear--left" aria-hidden="true"></span>
-                                <span class="cat-ear cat-ear--right" aria-hidden="true"></span>
-                                <div class="cat-frame__inner">
-                                    <div class="cat-frame__fallback" aria-hidden="true">
+                            <div class="avatar-frame">
+                                <div class="avatar-frame__inner">
+                                    <div class="avatar-frame__fallback" aria-hidden="true">
                                         ${icon('cat')}
-                                        <span class="cat-frame__fallback-label">头像占位</span>
+                                        <span class="avatar-frame__fallback-label">头像占位</span>
                                     </div>
-                                    ${avatarImg}
+                                    ${avatarPicture}
                                 </div>
-                                <span class="cat-frame__spark cat-frame__spark--a" aria-hidden="true">${icon('sparkles')}</span>
-                                <span class="cat-frame__spark cat-frame__spark--b" aria-hidden="true">${icon('sparkles')}</span>
+                                ${data.status ? `<div class="id-card__status"><span class="status-dot" aria-hidden="true"></span><span>${escapeHtml(data.status)}</span></div>` : ''}
                             </div>
-                            ${data.status ? `<div class="id-card__status"><span class="status-dot" aria-hidden="true"></span><span>${escapeHtml(data.status)}</span></div>` : ''}
                             <div class="id-card__plate">
                                 <span class="id-card__name">${escapeHtml(profile.name || 'LumiNya')}</span>
                                 ${profile.role ? `<span class="id-card__role">${escapeHtml(profile.role)}</span>` : ''}
                             </div>
                         </div>
                         <span class="hero__doodle hero__doodle--a" aria-hidden="true">${icon('paw')}</span>
-                        <span class="hero__doodle hero__doodle--b" aria-hidden="true">${icon('sparkles')}</span>
                     </div>
                     ${minis ? `<div class="hero__minis">${minis}</div>` : ''}
                 </div>
@@ -1011,13 +1010,27 @@
         });
     }
 
-    /* ===== 图片加载失败时回退到占位图 ===== */
+    /* ===== 图片加载失败时回退：WebP → PNG → 内置占位图 ===== */
     function initImageFallbacks() {
         root.querySelectorAll('img[data-fallback]').forEach(function (img) {
+            let usingFallback = false;
+
             function fallback() {
+                const fallbackSrc = img.getAttribute('data-fallback-src');
+                if (fallbackSrc && !usingFallback) {
+                    usingFallback = true;
+                    const picture = img.parentElement;
+                    if (picture && picture.tagName === 'PICTURE') {
+                        const source = picture.querySelector('source');
+                        if (source) source.remove();
+                    }
+                    img.src = fallbackSrc;
+                    return;
+                }
                 img.hidden = true;
             }
-            img.addEventListener('error', fallback, { once: true });
+
+            img.addEventListener('error', fallback);
             if (img.complete && img.naturalWidth === 0) fallback();
         });
     }

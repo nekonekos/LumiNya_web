@@ -4,14 +4,19 @@
 
 ## 1. 头像
 
-- 建议比例：竖版 4:5（例如 `800 × 1000`），正方形图片也可以，会自动居中裁切。
-- 建议格式：WebP / JPG / PNG，单张不超过 500 KB。
-- 命名示例：`avatar.webp`
+- 建议比例：正方形（当前素材为 `1028 × 1027`），展示时会居中裁切。
+- 格式：优先加载 WebP，同时提供 PNG 作为不支持 WebP 或加载失败时的回退。
+- 当前文件：`avatar.webp`、`avatar.png`
 
 ```json
 "avatar": "./assets/home/avatar.webp",
+"avatarFallback": "./assets/home/avatar.png",
 "avatarAlt": "LumiNya 的头像"
 ```
+
+- `avatar`：优先使用的 WebP 地址。
+- `avatarFallback`：PNG 回退地址；留空时只使用 `avatar`。
+- 两项都留空或都加载失败时，显示内置的猫猫头像占位图。
 
 ## 2. 作品封面
 
