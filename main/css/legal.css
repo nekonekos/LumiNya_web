@@ -59,8 +59,9 @@ body.legal-page {
 }
 .legal-nav-tabs a.active {
     background: var(--btn-gradient);
-    color: #fff;
-    box-shadow: 0 4px 14px -4px rgba(107, 159, 212, 0.4);
+    color: var(--btn-text);
+    font-weight: 800;
+    box-shadow: 0 4px 14px -6px rgba(22, 122, 96, 0.45);
 }
 
 /* ===== 文档卡片 ===== */

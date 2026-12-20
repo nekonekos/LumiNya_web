@@ -1,6 +1,7 @@
 {
   "site": {
     "title": "LumiNya · 个人网站",
+    "description": "LumiNya 的个人小站：一个喜欢编程的高中生，记录作品、动态与日常的小小宇宙。",
     "logoPrefix": "Lumi",
     "logoAccent": "Nya",
     "themeToggleLabel": "切换深浅色"
@@ -9,73 +10,117 @@
     { "label": "关于", "href": "#about" },
     { "label": "作品", "href": "#work" },
     { "label": "服务", "href": "#services" },
+    { "label": "动态", "href": "#posts" },
     { "label": "联系", "href": "#contact-info" }
   ],
   "hero": {
-    "title": "你好，我是LumiNya",
+    "eyebrow": "喵呜～欢迎来到 LumiNya 的小小宇宙",
+    "eyebrowIcon": "paw",
+    "title": "你好呀，我是 LumiNya",
+    "titleAccent": "LumiNya",
     "subhead": "一个喜欢编程的高中生 · 正在学习做网站",
     "bio": "课余时间写写代码，听听音乐，玩玩游戏。慢慢地，用自己的方式搭建起这个小网站。",
     "status": "在线 · 欢迎来玩",
+    "avatar": "",
+    "avatarAlt": "LumiNya 的头像",
     "profile": {
-      "avatar": "✨",
       "name": "LumiNya",
       "role": "高中生 · 编程爱好者"
     },
+    "miniCards": [
+      { "icon": "sparkles", "label": "正在点亮", "value": "前端页面 & 小工具" },
+      { "icon": "pin", "label": "猫窝坐标", "value": "中国 · 广州" }
+    ],
     "buttons": [
-      { "label": "看看我的作品", "href": "#work", "className": "btn--primary" },
-      { "label": "打个招呼", "href": "#contact-info", "className": "btn--outline" }
+      { "label": "看看我的作品", "href": "#work", "className": "btn--primary", "icon": "paw" },
+      { "label": "打个招呼", "href": "#contact-info", "className": "btn--outline", "icon": "chat" }
     ]
   },
   "sections": [
     {
       "id": "about",
       "type": "about",
+      "eyebrow": "ABOUT ME",
+      "eyebrowIcon": "paw",
       "title": "关于我",
       "subtitle": "一小段简单的自我介绍",
       "content": "我叫 LumiNya，正在学习 HTML、CSS 和 JavaScript，试着做出一些有趣的网页。喜欢收集域名，也搭了一个 Minecraft 服务器和朋友一起玩。",
-      "highlight": "代码对我来说就像积木，拼拼凑凑就能变出好玩的东西。"
+      "highlight": "代码对我来说就像积木，拼拼凑凑就能变出好玩的东西。",
+      "facts": [
+        { "icon": "school", "label": "身份", "value": "高中生" },
+        { "icon": "heart", "label": "喜欢", "value": "收集域名 · Minecraft" },
+        { "icon": "pin", "label": "坐标", "value": "中国 · 广州" }
+      ]
     },
     {
-      "type": "skills",
-      "title": "我会一点点",
-      "subtitle": "正在慢慢学习的东西",
+      "id": "metrics",
+      "type": "metrics",
+      "eyebrow": "NUMBERS",
+      "eyebrowIcon": "sparkles",
+      "title": "一些数字",
+      "subtitle": "记录一下小小的足迹",
       "items": [
-        { "icon": "🎨", "name": "前端页面" },
-        { "icon": "🔧", "name": "小工具制作" },
-        { "icon": "🌐", "name": "搭网站" },
-        { "icon": "🎮", "name": "游戏服务器" }
+        { "count": "3", "suffix": "+", "label": "年编程经历" },
+        { "count": "12", "suffix": "+", "label": "个小项目" },
+        { "count": "6", "suffix": "+", "label": "个域名" },
+        { "count": "100", "suffix": "%", "label": "热爱与好奇" }
+      ]
+    },
+    {
+      "id": "toolbox",
+      "type": "toolbox",
+      "eyebrow": "TOOLBOX",
+      "eyebrowIcon": "wrench",
+      "sticker": "cat",
+      "title": "技能 & 工具箱",
+      "subtitle": "正在慢慢学习，也在慢慢收集",
+      "skillsLabel": "正在点亮",
+      "toolsLabel": "顺手工具",
+      "skills": [
+        { "icon": "layout", "name": "前端页面" },
+        { "icon": "wrench", "name": "小工具制作" },
+        { "icon": "globe", "name": "搭网站" },
+        { "icon": "gamepad", "name": "游戏服务器" }
+      ],
+      "tools": [
+        { "icon": "code", "name": "VS Code" },
+        { "icon": "git", "name": "Git" },
+        { "icon": "pen-tool", "name": "Figma" },
+        { "icon": "file-code", "name": "HTML" },
+        { "icon": "brush", "name": "CSS" },
+        { "icon": "zap", "name": "JavaScript" },
+        { "icon": "terminal", "name": "Python" },
+        { "icon": "box", "name": "Minecraft" }
       ]
     },
     {
       "id": "services",
       "type": "services",
+      "eyebrow": "CAN I HELP?",
+      "eyebrowIcon": "heart",
+      "doodle": "heart",
       "title": "我能帮忙的",
       "subtitle": "虽然还在学习，但也愿意试试",
       "items": [
-        { "icon": "🛠️", "name": "实用小工具", "desc": "学习过程中顺手做的小工具，也许能帮到你" },
-        { "icon": "📝", "name": "个人博客", "desc": "记录学习过程和生活琐事，分享给感兴趣的朋友" },
-        { "icon": "☁️", "name": "Minecraft 服务器", "desc": "维护一个原版生存服，和朋友们一起玩耍" }
-      ]
-    },
-    {
-      "type": "metrics",
-      "title": "一些数字",
-      "subtitle": "记录一下小小的足迹",
-      "items": [
-        { "count": "3", "label": "年编程经历" },
-        { "count": "12", "label": "个小项目" },
-        { "count": "6", "label": "个域名" },
-        { "count": "100", "label": "热爱与好奇" }
+        { "icon": "wrench", "name": "实用小工具", "desc": "学习过程中顺手做的小工具，也许能帮到你" },
+        { "icon": "book-open", "name": "个人博客", "desc": "记录学习过程和生活琐事，分享给感兴趣的朋友" },
+        { "icon": "box", "name": "Minecraft 服务器", "desc": "维护一个原版生存服，和朋友们一起玩耍" }
       ]
     },
     {
       "id": "work",
       "type": "works",
+      "eyebrow": "SELECTED WORKS",
+      "eyebrowIcon": "sparkles",
+      "doodle": "paw",
       "title": "做过的一些东西",
       "subtitle": "课余时间捣鼓出来的",
       "items": [
         {
-          "icon": "🛍️",
+          "icon": "shopping-bag",
+          "accent": "mint",
+          "cover": "",
+          "coverAlt": "LumiNya Shop 的封面",
           "title": "LumiNya Shop · 在线网店",
           "desc": "出售一些虚拟或实体资源，正在完善中，欢迎品鉴设计。",
           "tags": ["网店商城", "Worker分布节点", "自研CMS管理系统"],
@@ -83,8 +128,10 @@
           "link": "/jump?url=shop.luminya.cc"
         },
         {
-          "icon": "📝",
-          "thumbClass": "thumb--green",
+          "icon": "book-open",
+          "accent": "sky",
+          "cover": "",
+          "coverAlt": "LumiNya VS code 的封面",
           "title": "LumiNya VS code",
           "desc": "一个记录学习和生活的仿编辑器博客，分享一些代码项目。",
           "tags": ["博客", "代码分享", "2026"],
@@ -92,8 +139,10 @@
           "link": "/config"
         },
         {
-          "icon": "⛏️",
-          "thumbClass": "thumb--coral",
+          "icon": "box",
+          "accent": "lemon",
+          "cover": "",
+          "coverAlt": "LumiCraft 的封面",
           "title": "LumiCraft · 网页版Minecraft",
           "desc": "一个纯前端网页版的 Minecraft 游戏。",
           "tags": ["Minecraft", "网页游戏", "2026"],
@@ -105,6 +154,9 @@
     {
       "id": "posts",
       "type": "posts",
+      "eyebrow": "LATEST",
+      "eyebrowIcon": "sparkles",
+      "doodle": "sparkles",
       "title": "最新动态",
       "subtitle": "最近在干什么",
       "items": [
@@ -112,77 +164,64 @@
           "date": "2026.08.29",
           "title": "770轴距 H 型四轴首飞成功",
           "excerpt": "一次从零开始的自组无人机之旅，记录了从设计、焊接到调参的全过程",
-          "action": "阅读全文",
           "link": "/inspire"
         },
         {
           "date": "2026.07.14",
           "title": "我的第一个 JavaScript 小游戏",
           "excerpt": "用 Canvas 写了个贪吃蛇，邀请同学们试玩反馈",
-          "action": "阅读全文",
           "link": "#"
         },
         {
           "date": "2026.07.03",
           "title": "暑假的 Minecraft 建城计划",
           "excerpt": "和朋友一起在生存模式下建造一个海滨小镇",
-          "action": "阅读全文",
           "link": "#"
         }
       ]
     },
     {
-      "type": "tools",
-      "title": "常用工具",
-      "subtitle": "学习和捣鼓时会用到的一些",
-      "items": [
-        { "icon": "⌨️", "name": "VS Code" },
-        { "icon": "🌿", "name": "Git" },
-        { "icon": "🎨", "name": "Figma" },
-        { "icon": "📄", "name": "HTML" },
-        { "icon": "🎨", "name": "CSS" },
-        { "icon": "✨", "name": "JavaScript" },
-        { "icon": "🐍", "name": "Python" },
-        { "icon": "🎮", "name": "Minecraft" }
-      ]
-    },
-    {
       "id": "contact-info",
       "type": "contact",
+      "eyebrow": "SAY HI",
+      "eyebrowIcon": "chat",
+      "doodle": "paw",
       "title": "联系我",
       "subtitle": "想聊天、合作或者一起玩游戏？随时找我",
+      "contactName": "LumiNya",
+      "ctaLabel": "写信给 LumiNya",
       "items": [
-        { "icon": "✉️", "label": "邮箱", "value": "contact@luminya.cc", "href": "mailto:contact@luminya.cc" },
-        { "icon": "💬", "label": "微信", "value": "LumiNya_Dev", "href": "#" },
-        { "icon": "🐙", "label": "GitHub", "value": "github.com/nekonekos", "href": "/jump?url=https://github.com/nekonekos" },
-        { "icon": "📍", "label": "所在地", "value": "中国 · 广州", "href": "#" }
+        { "icon": "mail", "label": "邮箱", "value": "contact@luminya.cc", "href": "mailto:contact@luminya.cc" },
+        { "icon": "chat", "label": "微信", "value": "LumiNya_Dev", "href": "#" },
+        { "icon": "github", "label": "GitHub", "value": "github.com/nekonekos", "href": "/jump?url=https://github.com/nekonekos" },
+        { "icon": "pin", "label": "所在地", "value": "中国 · 广州", "href": "#" }
       ]
     }
   ],
   "footer": {
     "brandPrefix": "Lumi",
     "brandAccent": "Nya",
-    "description": "一个初中生的小网站，正在努力让它变得更好。",
+    "description": "一个高中生的小网站，正在努力让它变得更好。",
     "navTitle": "导航",
     "contactTitle": "联系方式",
     "nav": [
-      { "label": "首页", "href": "#" },
+      { "label": "首页", "href": "#top" },
       { "label": "作品", "href": "#work" },
       { "label": "服务", "href": "#services" },
       { "label": "动态", "href": "#posts" },
       { "label": "联系", "href": "#contact-info" }
     ],
     "contactLinks": [
-      { "icon": "✉", "label": "contact@luminya.cc", "href": "mailto:contact@luminya.cc" },
-      { "icon": "💬", "label": "微信 · LumiNya_Dev", "href": "#" },
-      { "icon": "📍", "label": "中国 · 广州", "href": "#" }
+      { "icon": "mail", "label": "contact@luminya.cc", "href": "mailto:contact@luminya.cc" },
+      { "icon": "chat", "label": "微信 · LumiNya_Dev", "href": "#" },
+      { "icon": "pin", "label": "中国 · 广州", "href": "#" }
     ],
     "socialLinks": [
-      { "label": "🐙 GitHub", "href": "#" },
-      { "label": "📝 博客", "href": "#" },
-      { "label": "🧰 小工具", "href": "#" },
-      { "label": "⛏️ 服务器", "href": "#" },
-      { "label": "🗂️ 归档旧版", "href": "./archive/legacy/index.html" }
+      { "icon": "github", "label": "GitHub", "href": "#" },
+      { "icon": "book-open", "label": "博客", "href": "#" },
+      { "icon": "wrench", "label": "小工具", "href": "#" },
+      { "icon": "box", "label": "服务器", "href": "#" },
+      { "icon": "archive", "label": "归档旧版", "href": "./archive/legacy/index.html" }
     ],
     "legalLinks": [
       { "label": "隐私政策", "href": "./privacy.html" },

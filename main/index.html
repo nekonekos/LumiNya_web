@@ -3,36 +3,109 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LumiNya 的个人小站：一个喜欢编程的高中生，记录作品、动态与日常的小小宇宙。" />
+    <meta name="theme-color" content="#FFFDF6" />
     <title>LumiNya · 个人网站</title>
+
+    <!-- 提前恢复主题，避免深色模式首屏闪白 -->
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('theme-preference');
+                var theme = (stored === 'dark' || stored === 'light')
+                    ? stored
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            } catch (error) { /* 忽略隐私模式下的读取失败 */ }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/home.css" />
+    <noscript>
+        <style>.page-loading { display: none !important; }</style>
+    </noscript>
+
     <script
-    src="https://static.flashcat.cloud/browser-sdk/v0/flashcat-rum.js"
-    type="text/javascript">
+        src="https://static.flashcat.cloud/browser-sdk/v0/flashcat-rum.js"
+        type="text/javascript">
     </script>
     <script>
-    window.FC_RUM && window.FC_RUM.init({
-    applicationId: "jmmbi5BGSRGXMqAwxXuNN6",
-    clientToken: "fc789cce22d75bb0b2d684853e009d5d257",
-    service: "luminya_web_analytics",
-    env: "prod",
-    version: "1.0.0",
-    sessionSampleRate: 10,
-    sessionReplaySampleRate: 10,
-    defaultPrivacyLevel: "mask-user-input"
-    });
+        window.FC_RUM && window.FC_RUM.init({
+            applicationId: "jmmbi5BGSRGXMqAwxXuNN6",
+            clientToken: "fc789cce22d75bb0b2d684853e009d5d257",
+            service: "luminya_web_analytics",
+            env: "prod",
+            version: "1.0.0",
+            sessionSampleRate: 10,
+            sessionReplaySampleRate: 10,
+            defaultPrivacyLevel: "mask-user-input"
+        });
     </script>
 </head>
-<body>
+<body class="home-page">
 
-    <!-- 装饰性模糊图形 -->
-    <div class="blob blob--1"></div>
-    <div class="blob blob--2"></div>
-    <div class="blob blob--3"></div>
+    <a class="skip-link" href="#main">跳到主要内容</a>
 
-    <div class="container" id="pageContent"></div>
+    <!-- 装饰性柔光与猫爪 / 星星 -->
+    <div class="blob blob--1" aria-hidden="true"></div>
+    <div class="blob blob--2" aria-hidden="true"></div>
+    <div class="blob blob--3" aria-hidden="true"></div>
+    <div class="home-decor" aria-hidden="true">
+        <span class="home-decor__item home-decor__item--paw-a">
+            <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                <circle cx="5.7" cy="9.4" r="1.9" fill="currentColor" stroke="none"/>
+                <circle cx="10" cy="5.6" r="1.9" fill="currentColor" stroke="none"/>
+                <circle cx="14" cy="5.6" r="1.9" fill="currentColor" stroke="none"/>
+                <circle cx="18.3" cy="9.4" r="1.9" fill="currentColor" stroke="none"/>
+                <path d="M12 11c-2.8 0-5.4 2.5-5.4 5.1 0 1.6 1.1 2.9 2.7 2.9 1 0 1.8-.5 2.7-.5s1.7.5 2.7.5c1.6 0 2.7-1.3 2.7-2.9 0-2.6-2.6-5.1-5.4-5.1Z" fill="currentColor" stroke="none"/>
+            </svg>
+        </span>
+        <span class="home-decor__item home-decor__item--spark-a">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>
+                <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
+            </svg>
+        </span>
+        <span class="home-decor__item home-decor__item--spark-b">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>
+                <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
+            </svg>
+        </span>
+        <span class="home-decor__item home-decor__item--paw-b">
+            <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                <circle cx="5.7" cy="9.4" r="1.9" fill="currentColor" stroke="none"/>
+                <circle cx="10" cy="5.6" r="1.9" fill="currentColor" stroke="none"/>
+                <circle cx="14" cy="5.6" r="1.9" fill="currentColor" stroke="none"/>
+                <circle cx="18.3" cy="9.4" r="1.9" fill="currentColor" stroke="none"/>
+                <path d="M12 11c-2.8 0-5.4 2.5-5.4 5.1 0 1.6 1.1 2.9 2.7 2.9 1 0 1.8-.5 2.7-.5s1.7.5 2.7.5c1.6 0 2.7-1.3 2.7-2.9 0-2.6-2.6-5.1-5.4-5.1Z" fill="currentColor" stroke="none"/>
+            </svg>
+        </span>
+    </div>
+
+    <div class="container" id="pageContent">
+        <div class="page-loading" role="status" aria-live="polite">
+            <span class="page-loading__cat" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+                    <path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+                </svg>
+            </span>
+            <span class="page-loading__text">正在打开猫窝…</span>
+            <span class="page-loading__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+    </div>
+
+    <noscript>
+        <div class="noscript-note">
+            <strong>需要开启 JavaScript 喵</strong>
+            首页内容由 index.json 动态加载，请启用 JavaScript 后再来玩。
+        </div>
+    </noscript>
 
     <!-- Cookie 同意弹窗：仅首次访问展示，同意后按 updated 版本记录不再弹出 -->
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie 使用提示" hidden>
@@ -54,801 +127,6 @@
         </div>
     </div>
 
-    <div class="container" id="legacyContent" style="display:none;">
-        <!-- ===== Header ===== -->
-        <header>
-            <a href="#" class="logo">Lumi<span>Nya</span></a>
-            <div class="nav-wrapper">
-                <ul class="nav-links">
-                    <li><a href="#about">关于</a></li>
-                    <li><a href="#work">作品</a></li>
-                    <li><a href="#services">服务</a></li>
-                    <li><a href="#contact-info">联系</a></li>
-                </ul>
-                <button class="theme-toggle" id="themeToggle" aria-label="切换深浅色">
-                    <span class="icon-sun">☀️</span>
-                    <span class="icon-moon">🌙</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- ===== Hero ===== -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1>你好，我是LumiNya</h1>
-                <p class="subhead">一个喜欢编程的初中生 · 正在学习做网站</p>
-                <p class="bio">
-                    课余时间写写代码，听听音乐，玩玩游戏。慢慢地，用自己的方式搭建起这个小网站。
-                </p>
-                <div class="btn-group">
-                    <a href="#work" class="btn btn--primary">看看我的作品</a>
-                    <a href="#contact-info" class="btn btn--outline">打个招呼</a>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <div class="profile-circle">
-                    <span class="avatar">✨</span>
-                    <span class="name">LumiNya</span>
-                    <span class="role">初中生 · 编程爱好者</span>
-                </div>
-                <div class="status-widget">
-                    <span class="indicator"></span>
-                    <span class="status-text">在线 · 欢迎来玩</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== 关于我 ===== -->
-        <div id="about" class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">关于我</h2>
-                <p class="section-subtitle">一小段简单的自我介绍</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <p class="about-text">
-                    我叫 LumiNya，也许叫我小娜。正在学习 HTML、CSS 和 JavaScript，试着做出一些有趣的网页。
-                    喜欢收集域名，也搭了一个 Minecraft 服务器和朋友一起玩。
-                    <span class="highlight">代码对我来说就像积木，拼拼凑凑就能变出好玩的东西。</span>
-                </p>
-            </div>
-        </div>
-
-        <!-- ===== 专长 ===== -->
-        <div class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">我会一点点</h2>
-                <p class="section-subtitle">正在慢慢学习的东西</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <span class="icon">🎨</span>
-                        <div class="name">前端页面</div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="icon">🔧</span>
-                        <div class="name">小工具制作</div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="icon">🌐</span>
-                        <div class="name">搭网站</div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="icon">🎮</span>
-                        <div class="name">游戏服务器</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 服务 ===== -->
-        <div id="services" class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">我能帮忙的</h2>
-                <p class="section-subtitle">虽然还在学习，但也愿意试试</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="services-grid">
-                    <div class="service-item">
-                        <span class="service-icon">🛠️</span>
-                        <div class="service-name">实用小工具</div>
-                        <div class="service-desc">学习过程中顺手做的小工具，也许能帮到你</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">📝</span>
-                        <div class="service-name">个人博客</div>
-                        <div class="service-desc">记录学习过程和生活琐事，分享给感兴趣的朋友</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">☁️</span>
-                        <div class="service-name">Minecraft 服务器</div>
-                        <div class="service-desc">维护一个原版生存服，和朋友们一起玩耍</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 数据 ===== -->
-        <div class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">一些数字</h2>
-                <p class="section-subtitle">记录一下小小的足迹</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="metrics-grid" id="metricsGrid">
-                    <div class="metric-item">
-                        <div class="number" data-count="3">0</div>
-                        <div class="label">年编程经历</div>
-                    </div>
-                    <div class="metric-item">
-                        <div class="number" data-count="12">0</div>
-                        <div class="label">个小项目</div>
-                    </div>
-                    <div class="metric-item">
-                        <div class="number" data-count="6">0</div>
-                        <div class="label">个域名</div>
-                    </div>
-                    <div class="metric-item">
-                        <div class="number" data-count="100">0</div>
-                        <div class="label">热爱与好奇</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 作品 ===== -->
-        <div id="work" class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">做过的一些东西</h2>
-                <p class="section-subtitle">课余时间捣鼓出来的</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="work-list">
-                    <div class="work-card">
-                        <div class="thumb">🧰</div>
-                        <div class="info">
-                            <h4>NyaTools · 在线工具箱</h4>
-                            <div class="desc">学习前端时做的几个小工具，有编码转换、倒计时什么的。</div>
-                            <div class="tags">
-                                <span>小工具</span>
-                                <span>HTML/CSS/JS</span>
-                                <span>持续更新</span>
-                            </div>
-                        </div>
-                        <div class="action">
-                            <a href="#" class="project-link">
-                                体验一下 <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="work-card">
-                        <div class="thumb thumb--green">📝</div>
-                        <div class="info">
-                            <h4>小娜的博客</h4>
-                            <div class="desc">记录我学习编程的经过和日常的想法。</div>
-                            <div class="tags">
-                                <span>博客</span>
-                                <span>成长记录</span>
-                                <span>2025</span>
-                            </div>
-                        </div>
-                        <div class="action">
-                            <a href="#" class="project-link">
-                                去逛逛 <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="work-card">
-                        <div class="thumb thumb--coral">⛏️</div>
-                        <div class="info">
-                            <h4>LumiSer · 原版生存服</h4>
-                            <div class="desc">一个 Minecraft 服务器，我和朋友们一起玩的地方。</div>
-                            <div class="tags">
-                                <span>Minecraft</span>
-                                <span>服务器</span>
-                                <span>2024</span>
-                            </div>
-                        </div>
-                        <div class="action">
-                            <a href="#" class="project-link">
-                                了解更多 <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 动态 ===== -->
-        <div id="posts" class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">最新动态</h2>
-                <p class="section-subtitle">最近在干什么</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="posts-grid">
-                    <div class="post-item">
-                        <div class="post-date">2026.07.21</div>
-                        <div class="post-title">用 CSS 画了一朵会动的樱花</div>
-                        <div class="post-excerpt">纯 CSS 实现花瓣飘落动画，原来前端可以这么美</div>
-                        <a href="#" class="post-link">阅读全文</a>
-                    </div>
-                    <div class="post-item">
-                        <div class="post-date">2026.07.14</div>
-                        <div class="post-title">我的第一个 JavaScript 小游戏</div>
-                        <div class="post-excerpt">用 Canvas 写了个贪吃蛇，邀请同学们试玩反馈</div>
-                        <a href="#" class="post-link">阅读全文</a>
-                    </div>
-                    <div class="post-item">
-                        <div class="post-date">2026.07.03</div>
-                        <div class="post-title">暑假的 Minecraft 建城计划</div>
-                        <div class="post-excerpt">和朋友一起在生存模式下建造一个海滨小镇</div>
-                        <a href="#" class="post-link">阅读全文</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 工具 ===== -->
-        <div class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">常用工具</h2>
-                <p class="section-subtitle">学习和捣鼓时会用到的一些</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="tools-wrap">
-                    <div class="tool-item">
-                        <span class="tool-icon">⌨️</span>
-                        <span class="tool-name">VS Code</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">🌿</span>
-                        <span class="tool-name">Git</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">🎨</span>
-                        <span class="tool-name">Figma</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">📄</span>
-                        <span class="tool-name">HTML</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">🎨</span>
-                        <span class="tool-name">CSS</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">✨</span>
-                        <span class="tool-name">JavaScript</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">🐍</span>
-                        <span class="tool-name">Python</span>
-                    </div>
-                    <div class="tool-item">
-                        <span class="tool-icon">🎮</span>
-                        <span class="tool-name">Minecraft</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 联系方式 ===== -->
-        <div id="contact-info" class="section-wrapper">
-            <div class="section-header">
-                <h2 class="section-title">联系我</h2>
-                <p class="section-subtitle">想聊天、合作或者一起玩游戏？随时找我</p>
-            </div>
-            <div class="section-divider">
-                <span class="line"></span>
-                <span class="dot"></span>
-                <span class="line"></span>
-            </div>
-            <div class="section-content">
-                <div class="contact-grid">
-                    <a href="mailto:contact@luminya.cc" class="contact-card">
-                        <span class="contact-icon">✉️</span>
-                        <span class="contact-label">邮箱</span>
-                        <span class="contact-value">contact@luminya.cc</span>
-                    </a>
-                    <a href="#" class="contact-card">
-                        <span class="contact-icon">💬</span>
-                        <span class="contact-label">微信</span>
-                        <span class="contact-value">LumiNya_Dev</span>
-                    </a>
-                    <a href="https://github.com/nekonekos" class="contact-card">
-                        <span class="contact-icon">🐙</span>
-                        <span class="contact-label">GitHub</span>
-                        <span class="contact-value">github.com/nekonekos</span>
-                    </a>
-                    <a href="#" class="contact-card">
-                        <span class="contact-icon">📍</span>
-                        <span class="contact-label">所在地</span>
-                        <span class="contact-value">中国 · 广州</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== Footer ===== -->
-        <footer id="contact">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="brand">Lumi<span>Nya</span></div>
-                    <div class="brand-desc">一个初中生的小网站，正在努力让它变得更好。</div>
-                </div>
-
-                <div class="footer-nav">
-                    <h5>导航</h5>
-                    <ul>
-                        <li><a href="#">首页</a></li>
-                        <li><a href="#work">作品</a></li>
-                        <li><a href="#services">服务</a></li>
-                        <li><a href="#posts">动态</a></li>
-                        <li><a href="#contact-info">联系</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-contact">
-                    <h5>联系方式</h5>
-                    <div class="contact-links">
-                        <a href="mailto:contact@luminya.cc">
-                            <span class="link-icon">✉</span> contact@luminya.cc
-                        </a>
-                        <a href="#">
-                            <span class="link-icon">💬</span> 微信 · LumiNya_Dev
-                        </a>
-                        <a href="#">
-                            <span class="link-icon">📍</span> 中国 · 广州
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-social">
-                <a href="#">🐙 GitHub</a>
-                <a href="#">📝 博客</a>
-                <a href="#">🧰 小工具</a>
-                <a href="#">⛏️ 服务器</a>
-                <a href="./archive/legacy/index.html">🗂️ 归档旧版</a>
-                    <a href="./privacy.html">隐私政策</a>
-                    <a href="./terms.html">使用条款</a>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <script>
-        (function () {
-            const pageContent = document.getElementById('pageContent');
-            const root = document.documentElement;
-            const STORAGE_KEY = 'theme-preference';
-
-            function escapeHtml(value = '') {
-                return String(value)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
-            }
-
-            function buildHeader(data) {
-                const header = document.createElement('header');
-                const navItems = (data.nav || []).map(item => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`).join('');
-                header.innerHTML = `
-                    <a href="#" class="logo">${escapeHtml(data.site.logoPrefix)}<span>${escapeHtml(data.site.logoAccent)}</span></a>
-                    <div class="nav-wrapper">
-                        <ul class="nav-links">${navItems}</ul>
-                        <button class="theme-toggle" id="themeToggle" aria-label="${escapeHtml(data.site.themeToggleLabel)}">
-                            <span class="icon-sun">☀️</span>
-                            <span class="icon-moon">🌙</span>
-                        </button>
-                    </div>
-                `;
-                return header;
-            }
-
-            function buildHero(hero) {
-                const section = document.createElement('section');
-                section.className = 'hero';
-                const buttons = (hero.buttons || []).map(button => `<a href="${escapeHtml(button.href)}" class="btn ${escapeHtml(button.className || '')}">${escapeHtml(button.label)}</a>`).join('');
-                section.innerHTML = `
-                    <div class="hero-content">
-                        <h1>${escapeHtml(hero.title)}</h1>
-                        <p class="subhead">${escapeHtml(hero.subhead)}</p>
-                        <p class="bio">${escapeHtml(hero.bio)}</p>
-                        <div class="btn-group">${buttons}</div>
-                    </div>
-                    <div class="hero-visual">
-                        <div class="profile-circle">
-                            <span class="avatar">${escapeHtml(hero.profile?.avatar || '✨')}</span>
-                            <span class="name">${escapeHtml(hero.profile?.name || '')}</span>
-                            <span class="role">${escapeHtml(hero.profile?.role || '')}</span>
-                        </div>
-                        <div class="status-widget">
-                            <span class="indicator"></span>
-                            <span class="status-text">${escapeHtml(hero.status || '')}</span>
-                        </div>
-                    </div>
-                `;
-                return section;
-            }
-
-            function buildSection(section) {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'section-wrapper';
-                if (section.id) wrapper.id = section.id;
-
-                let contentHtml = '';
-                switch (section.type) {
-                    case 'about':
-                        contentHtml = `
-                            <p class="about-text">
-                                ${escapeHtml(section.content || '')}
-                                ${section.highlight ? `<span class="highlight">${escapeHtml(section.highlight)}</span>` : ''}
-                            </p>
-                        `;
-                        break;
-                    case 'skills':
-                        contentHtml = `<div class="skills-grid">${(section.items || []).map(item => `
-                            <div class="skill-item">
-                                <span class="icon">${escapeHtml(item.icon || '')}</span>
-                                <div class="name">${escapeHtml(item.name || '')}</div>
-                            </div>
-                        `).join('')}</div>`;
-                        break;
-                    case 'services':
-                        contentHtml = `<div class="services-grid">${(section.items || []).map(item => `
-                            <div class="service-item">
-                                <span class="service-icon">${escapeHtml(item.icon || '')}</span>
-                                <div class="service-name">${escapeHtml(item.name || '')}</div>
-                                <div class="service-desc">${escapeHtml(item.desc || '')}</div>
-                            </div>
-                        `).join('')}</div>`;
-                        break;
-                    case 'metrics':
-                        contentHtml = `<div class="metrics-grid" id="metricsGrid">${(section.items || []).map(item => `
-                            <div class="metric-item">
-                                <div class="number" data-count="${escapeHtml(item.count)}">0</div>
-                                <div class="label">${escapeHtml(item.label || '')}</div>
-                            </div>
-                        `).join('')}</div>`;
-                        break;
-                    case 'works':
-                        contentHtml = `<div class="work-list">${(section.items || []).map(item => `
-                            <div class="work-card">
-                                <div class="thumb ${escapeHtml(item.thumbClass || '')}">${escapeHtml(item.icon || '')}</div>
-                                <div class="info">
-                                    <h4>${escapeHtml(item.title || '')}</h4>
-                                    <div class="desc">${escapeHtml(item.desc || '')}</div>
-                                    <div class="tags">${(item.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-                                </div>
-                                <div class="action">
-                                    <a href="${escapeHtml(item.link || '#')}" class="project-link">
-                                        ${escapeHtml(item.action || '了解更多')} <span class="arrow">→</span>
-                                    </a>
-                                </div>
-                            </div>
-                        `).join('')}</div>`;
-                        break;
-                    case 'posts':
-                        contentHtml = `<div class="posts-grid">${(section.items || []).map(item => `
-                            <div class="post-item">
-                                <div class="post-date">${escapeHtml(item.date || '')}</div>
-                                <div class="post-title">${escapeHtml(item.title || '')}</div>
-                                <div class="post-excerpt">${escapeHtml(item.excerpt || '')}</div>
-                                <a href="${escapeHtml(item.link || '#')}" class="post-link">${escapeHtml(item.action || '阅读全文')}</a>
-                            </div>
-                        `).join('')}</div>`;
-                        break;
-                    case 'tools':
-                        contentHtml = `<div class="tools-wrap">${(section.items || []).map(item => `
-                            <div class="tool-item">
-                                <span class="tool-icon">${escapeHtml(item.icon || '')}</span>
-                                <span class="tool-name">${escapeHtml(item.name || '')}</span>
-                            </div>
-                        `).join('')}</div>`;
-                        break;
-                    case 'contact':
-                        contentHtml = `<div class="contact-grid">${(section.items || []).map(item => `
-                            <a href="${escapeHtml(item.href || '#')}" class="contact-card">
-                                <span class="contact-icon">${escapeHtml(item.icon || '')}</span>
-                                <span class="contact-label">${escapeHtml(item.label || '')}</span>
-                                <span class="contact-value">${escapeHtml(item.value || '')}</span>
-                            </a>
-                        `).join('')}</div>`;
-                        break;
-                    default:
-                        contentHtml = `<div class="about-text">${escapeHtml(section.content || '')}</div>`;
-                }
-
-                wrapper.innerHTML = `
-                    <div class="section-header">
-                        <h2 class="section-title">${escapeHtml(section.title || '')}</h2>
-                        ${section.subtitle ? `<p class="section-subtitle">${escapeHtml(section.subtitle)}</p>` : ''}
-                    </div>
-                    <div class="section-divider">
-                        <span class="line"></span>
-                        <span class="dot"></span>
-                        <span class="line"></span>
-                    </div>
-                    <div class="section-content">${contentHtml}</div>
-                `;
-                return wrapper;
-            }
-
-            function buildFooter(footer) {
-                const footerEl = document.createElement('footer');
-                footerEl.id = 'contact';
-                const navItems = (footer.nav || []).map(item => `<li><a href="${escapeHtml(item.href || '#')}">${escapeHtml(item.label || '')}</a></li>`).join('');
-                const contactLinks = (footer.contactLinks || []).map(link => `<a href="${escapeHtml(link.href || '#')}"><span class="link-icon">${escapeHtml(link.icon || '')}</span> ${escapeHtml(link.label || '')}</a>`).join('');
-                const socialLinks = (footer.socialLinks || []).map(link => `<a href="${escapeHtml(link.href || '#')}">${escapeHtml(link.label || '')}</a>`).join('');
-                const legalLinks = (footer.legalLinks || []).map(link => `<a href="${escapeHtml(link.href || '#')}">${escapeHtml(link.label || '')}</a>`).join('');
-                footerEl.innerHTML = `
-                    <div class="footer-grid">
-                        <div class="footer-brand">
-                            <div class="brand">${escapeHtml(footer.brandPrefix || 'Lumi')}<span>${escapeHtml(footer.brandAccent || 'Nya')}</span></div>
-                            <div class="brand-desc">${escapeHtml(footer.description || '')}</div>
-                        </div>
-                        <div class="footer-nav">
-                            <h5>${escapeHtml(footer.navTitle || '导航')}</h5>
-                            <ul>${navItems}</ul>
-                        </div>
-                        <div class="footer-contact">
-                            <h5>${escapeHtml(footer.contactTitle || '联系方式')}</h5>
-                            <div class="contact-links">${contactLinks}</div>
-                        </div>
-                    </div>
-                    <div class="footer-social">${socialLinks}</div>
-                    <div class="footer-bottom">
-                        <span class="copy">${escapeHtml(footer.copyright || '')}</span>
-                        <div class="legal">${legalLinks}</div>
-                    </div>
-                `;
-                return footerEl;
-            }
-
-            function renderPage(data) {
-                const fragment = document.createDocumentFragment();
-                fragment.appendChild(buildHeader(data));
-                fragment.appendChild(buildHero(data.hero));
-                (data.sections || []).forEach(section => fragment.appendChild(buildSection(section)));
-                fragment.appendChild(buildFooter(data.footer));
-                pageContent.innerHTML = '';
-                pageContent.appendChild(fragment);
-            }
-
-            function getPreferredTheme() {
-                const stored = localStorage.getItem(STORAGE_KEY);
-                if (stored === 'dark' || stored === 'light') return stored;
-                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-
-            function setTheme(theme) {
-                if (theme === 'dark') {
-                    root.setAttribute('data-theme', 'dark');
-                } else {
-                    root.removeAttribute('data-theme');
-                }
-                localStorage.setItem(STORAGE_KEY, theme);
-            }
-
-            function toggleTheme() {
-                const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-                const next = current === 'dark' ? 'light' : 'dark';
-                setTheme(next);
-            }
-
-            function initTheme() {
-                const theme = getPreferredTheme();
-                setTheme(theme);
-                const toggleBtn = document.getElementById('themeToggle');
-                if (toggleBtn) {
-                    toggleBtn.addEventListener('click', toggleTheme);
-                }
-                const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-                mediaQuery.addEventListener('change', function (event) {
-                    if (!localStorage.getItem(STORAGE_KEY)) {
-                        setTheme(event.matches ? 'dark' : 'light');
-                    }
-                });
-            }
-
-            function initAnimations() {
-                const sections = document.querySelectorAll('.section-wrapper');
-                if (sections.length > 0) {
-                    const observer = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add('visible');
-                            }
-                        });
-                    }, {
-                        threshold: 0.10,
-                        rootMargin: '0px 0px -20px 0px'
-                    });
-                    sections.forEach(section => observer.observe(section));
-                }
-            }
-
-            let counted = false;
-            function animateNumbers() {
-                if (counted) return;
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            counted = true;
-                            const targets = document.querySelectorAll('.metric-item .number');
-                            targets.forEach(el => {
-                                const target = parseInt(el.getAttribute('data-count'), 10);
-                                if (isNaN(target)) return;
-                                const duration = 1000;
-                                const startTime = performance.now();
-                                const isPercent = target === 100;
-
-                                function update(currentTime) {
-                                    const progress = Math.min((currentTime - startTime) / duration, 1);
-                                    const eased = 1 - Math.pow(1 - progress, 3);
-                                    const currentVal = Math.round(eased * target);
-                                    el.textContent = isPercent ? currentVal + '%' : currentVal + '+';
-                                    if (progress < 1) {
-                                        requestAnimationFrame(update);
-                                    } else {
-                                        el.textContent = isPercent ? target + '%' : target + '+';
-                                    }
-                                }
-                                requestAnimationFrame(update);
-                            });
-                            observer.disconnect();
-                        }
-                    });
-                }, { threshold: 0.4 });
-                const grid = document.getElementById('metricsGrid');
-                if (grid) observer.observe(grid);
-            }
-
-            function initMetrics() {
-                setTimeout(animateNumbers, 300);
-                function checkMetricsVisibility() {
-                    const grid = document.getElementById('metricsGrid');
-                    if (!grid || counted) return;
-                    const rect = grid.getBoundingClientRect();
-                    if (rect.top < window.innerHeight * 0.8) {
-                        counted = false;
-                        animateNumbers();
-                    }
-                }
-                window.addEventListener('load', checkMetricsVisibility);
-                window.addEventListener('scroll', checkMetricsVisibility, { passive: true });
-            }
-
-            fetch('./index.json')
-                .then(function (response) {
-                    if (!response.ok) throw new Error('加载配置失败');
-                    return response.json();
-                })
-                .then(function (data) {
-                    renderPage(data);
-                    initTheme();
-                    initAnimations();
-                    initMetrics();
-                })
-                .catch(function () {
-                    pageContent.innerHTML = `
-                        <div class="section-wrapper">
-                            <div class="section-content">
-                                <p style="text-align:center; padding:1.5rem 0;">页面配置加载失败，请检查 index.json。</p>
-                            </div>
-                        </div>
-                    `;
-                });
-        })();
-    </script>
-
-    <script>
-        (function () {
-            var STORAGE_KEY = 'luminya-consent';
-            var banner = document.getElementById('cookieBanner');
-            var acceptBtn = document.getElementById('cookieAccept');
-            if (!banner || !acceptBtn) return;
-
-            function readStored() {
-                try {
-                    var raw = localStorage.getItem(STORAGE_KEY);
-                    return raw ? JSON.parse(raw) : null;
-                } catch (e) {
-                    return null;
-                }
-            }
-
-            function isCurrent(record, privacyUpdated, termsUpdated) {
-                return !!record &&
-                    record.privacy === privacyUpdated &&
-                    record.terms === termsUpdated;
-            }
-
-            function show() {
-                banner.hidden = false;
-            }
-
-            function hide() {
-                banner.hidden = true;
-            }
-
-            function persist() {
-                return Promise.all([
-                    fetch('./privacy.json').then(function (r) { return r.json(); }),
-                    fetch('./terms.json').then(function (r) { return r.json(); })
-                ]).then(function (results) {
-                    return {
-                        privacy: (results[0].meta && results[0].meta.updated) || '',
-                        terms: (results[1].meta && results[1].meta.updated) || ''
-                    };
-                });
-            }
-
-            function init() {
-                var record = readStored();
-                persist().then(function (current) {
-                    if (isCurrent(record, current.privacy, current.terms)) {
-                        hide();
-                    } else {
-                        show();
-                    }
-                    acceptBtn.addEventListener('click', function () {
-                        try {
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-                        } catch (e) {}
-                        hide();
-                    });
-                }).catch(function () {
-                    // 策略文件加载失败时不弹窗，避免阻塞浏览
-                    hide();
-                });
-            }
-
-            init();
-        })();
-    </script>
-
+    <script defer src="./js/home.js"></script>
 </body>
 </html>
