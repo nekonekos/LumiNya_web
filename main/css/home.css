@@ -1438,10 +1438,16 @@ a.work-card:hover .cover-placeholder__icon {
     letter-spacing: 0.08em;
 }
 
-.work-card__img {
+.work-card__picture {
     position: absolute;
     inset: 0;
     z-index: 1;
+    display: block;
+}
+
+.work-card__img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

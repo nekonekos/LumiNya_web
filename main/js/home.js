@@ -433,10 +433,14 @@
             const clickable = isUsableHref(href);
             const tag = clickable ? 'a' : 'article';
             const attrs = clickable ? ` href="${escapeHtml(href)}"` : '';
+            // cover 为优先加载的 WebP；coverFallback 为加载失败时的 PNG 回退
             const coverSrc = typeof item.cover === 'string' ? item.cover.trim() : '';
+            const coverFallback = typeof item.coverFallback === 'string' ? item.coverFallback.trim() : '';
             const coverAlt = item.coverAlt || `${item.title || '作品'} 的封面`;
-            const coverImg = coverSrc
-                ? `<img class="work-card__img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(coverAlt)}" width="800" height="500" loading="lazy" decoding="async" data-fallback="cover">`
+            const coverImgSrc = coverFallback || coverSrc;
+            const hasCoverSource = coverSrc && coverFallback && coverSrc !== coverFallback;
+            const coverImg = coverImgSrc
+                ? `<picture class="work-card__picture">${hasCoverSource ? `<source srcset="${escapeHtml(coverSrc)}" type="image/webp">` : ''}<img class="work-card__img" src="${escapeHtml(coverImgSrc)}"${hasCoverSource ? ` data-fallback-src="${escapeHtml(coverFallback)}"` : ''} alt="${escapeHtml(coverAlt)}" width="800" height="500" loading="lazy" decoding="async" data-fallback="cover"></picture>`
                 : '';
             const tags = (item.tags || []).map(function (tagText) {
                 return `<span class="tag">${escapeHtml(tagText)}</span>`;
